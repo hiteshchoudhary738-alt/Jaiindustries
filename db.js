@@ -50,15 +50,31 @@ export async function initDB() {
       id SERIAL PRIMARY KEY,
       name VARCHAR(255) NOT NULL,
       phone VARCHAR(50) NOT NULL,
-      location VARCHAR(255) NOT NULL,
+      city_village VARCHAR(255),
+      district VARCHAR(255),
+      state VARCHAR(255),
+      pin_code VARCHAR(10),
+      location VARCHAR(500) NOT NULL,
       type VARCHAR(255) NOT NULL,
       bill VARCHAR(100),
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     );
   `;
 
+  // Non-breaking migrations so existing inquiries rows are preserved
+  const alterQueries = [
+    `ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS city_village VARCHAR(255);`,
+    `ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS district VARCHAR(255);`,
+    `ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS state VARCHAR(255);`,
+    `ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS pin_code VARCHAR(10);`,
+    `ALTER TABLE inquiries ALTER COLUMN location TYPE VARCHAR(500);`,
+  ];
+
   try {
     await pool.query(createTableQuery);
+    for (const query of alterQueries) {
+      await pool.query(query);
+    }
     console.log('PostgreSQL "inquiries" table ready.');
   } catch (err) {
     console.error('Error initializing "inquiries" table:', err.message);
