@@ -1,18 +1,54 @@
-import React, { useState } from 'react';
-import { Send, ShieldCheck, Factory, Award, CheckCircle2, User, Phone, MapPin, Loader2, AlertCircle } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import {
+  Send,
+  CheckCircle2,
+  User,
+  MapPin,
+  Phone,
+  Mail,
+  MessageCircle,
+  Loader2,
+  AlertCircle,
+  Clock,
+} from 'lucide-react';
 
-export default function LeadForm() {
+const INQUIRY_OPTIONS = [
+  'Solar Rooftop (PM Surya Ghar Subsidy)',
+  'Residential Solar (Non-PM Scheme)',
+  'Commercial Solar Plant',
+  'Farm Solar Water Pump (PM-KUSUM)',
+  'Rechargeable Torches Bulk Purchase',
+];
+
+export default function LeadForm({ selectedType }) {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     location: '',
-    type: 'Solar Rooftop (PM Surya Ghar Subsidy)',
-    bill: '₹2,500 - ₹5,000'
+    type: selectedType || INQUIRY_OPTIONS[0],
+    bill: '₹2,500 - ₹5,000',
   });
 
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState(null);
+
+  useEffect(() => {
+    if (selectedType && INQUIRY_OPTIONS.includes(selectedType)) {
+      setFormData((prev) => ({
+        ...prev,
+        type: selectedType,
+        bill:
+          selectedType === 'Rechargeable Torches Bulk Purchase'
+            ? 'Bulk Torch Inquiry'
+            : prev.bill === 'Bulk Torch Inquiry'
+              ? '₹2,500 - ₹5,000'
+              : prev.bill,
+      }));
+    }
+  }, [selectedType]);
+
+  const isTorchInquiry = formData.type === 'Rechargeable Torches Bulk Purchase';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -33,169 +69,329 @@ export default function LeadForm() {
       if (response.ok && data.success) {
         setSubmitted(true);
       } else {
-        setErrorMsg(data.error || 'Failed to save inquiry to database.');
+        setErrorMsg(data.error || 'We could not submit your enquiry right now. Please try again.');
       }
     } catch (err) {
       console.error('Error submitting form:', err);
-      setErrorMsg('Could not connect to backend server. Make sure database server is running.');
+      setErrorMsg(
+        'Unable to reach the enquiry server right now. Please call or message us on WhatsApp directly.'
+      );
     } finally {
       setSubmitting(false);
     }
   };
 
+  const resetForm = () => {
+    setSubmitted(false);
+    setFormData({
+      name: '',
+      phone: '',
+      location: '',
+      type: selectedType || INQUIRY_OPTIONS[0],
+      bill: '₹2,500 - ₹5,000',
+    });
+  };
+
   return (
-    <section id="contact-section" className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-950 border-t border-slate-800 relative">
-      <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-12">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30 mb-3">
-            <Send className="w-3.5 h-3.5" /> Direct Factory Inquiry
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-white font-heading mt-2">
-            Get Factory-Direct Price Quote & Free Site Assessment
-          </h2>
-          <p className="text-slate-400 text-sm sm:text-base mt-2">
-            Fill in your requirements below. Our solar engineers and torch team will contact you within 2 hours.
-          </p>
-        </div>
+    <section id="contact" className="py-20 sm:py-24 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left Contact Information Column */}
+          <div className="lg:col-span-5">
+            <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#0B4EA2] mb-3">
+              Contact &amp; Enquiry
+            </span>
+            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0A2540] leading-tight tracking-tight">
+              Speak With Our Team for a Quote or Consultation
+            </h2>
+            <p className="mt-4 text-base text-slate-600 leading-relaxed">
+              Share your requirements for PM Surya Ghar solar, non-PM residential or commercial
+              installations, agricultural solar solutions, or rechargeable torches.
+            </p>
 
-        <div className="glass-panel p-8 sm:p-12 rounded-3xl border border-slate-700/60 shadow-2xl relative">
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {/* Full Name */}
-              <div>
-                <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Full Name *</label>
-                <div className="relative">
-                  <User className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
-                  <input
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. Ramesh Kumar"
-                    className="w-full pl-10 pr-4 py-3.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-medium text-sm focus:ring-2 focus:ring-amber-400 focus:outline-none transition-all"
-                  />
+            <div className="mt-8 space-y-4">
+              <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <div className="w-10 h-10 rounded-lg bg-[#0B4EA2]/10 text-[#0B4EA2] flex items-center justify-center shrink-0">
+                  <Phone className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+                    Phone / Sales Helpline
+                  </div>
+                  <div className="mt-1 flex flex-col sm:flex-row sm:gap-3 text-sm font-bold text-[#0A2540]">
+                    <a href="tel:+919828104233" className="hover:text-[#0B4EA2]">
+                      +91 9828104233
+                    </a>
+                    <span className="hidden sm:inline text-slate-300">|</span>
+                    <a href="tel:+919783588201" className="hover:text-[#0B4EA2]">
+                      +91 9783588201
+                    </a>
+                  </div>
                 </div>
               </div>
 
-              {/* Phone / WhatsApp */}
-              <div>
-                <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Phone / WhatsApp *</label>
-                <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs font-bold">+91</span>
-                  <input
-                    type="tel"
-                    required
-                    pattern="[0-9]{10}"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="9876543210"
-                    className="w-full pl-14 pr-4 py-3.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-medium text-sm focus:ring-2 focus:ring-amber-400 focus:outline-none transition-all"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {/* City & Pincode */}
-              <div>
-                <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">City & Pincode *</label>
-                <div className="relative">
-                  <MapPin className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
-                  <input
-                    type="text"
-                    required
-                    value={formData.location}
-                    onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                    placeholder="e.g. Jaipur, 302001"
-                    className="w-full pl-10 pr-4 py-3.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-medium text-sm focus:ring-2 focus:ring-amber-400 focus:outline-none transition-all"
-                  />
-                </div>
-              </div>
-
-              {/* Product Type */}
-              <div>
-                <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Product Required *</label>
-                <select
-                  value={formData.type}
-                  onChange={(e) => setFormData({ ...formData, type: e.target.value })}
-                  className="w-full px-4 py-3.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-medium text-sm focus:ring-2 focus:ring-amber-400 focus:outline-none transition-all"
-                >
-                  <option value="Solar Rooftop (PM Surya Ghar Subsidy)">Solar Rooftop (PM Surya Ghar Subsidy)</option>
-                  <option value="Farm Solar Water Pump (PM-KUSUM)">Farm Solar Water Pump (PM-KUSUM)</option>
-                  <option value="Commercial Solar Plant">Commercial / Industrial Solar Plant</option>
-                  <option value="Rechargeable Torches Bulk Purchase">Rechargeable Torches Bulk Purchase</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Bill Dropdown */}
-            <div>
-              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Average Monthly Electricity Bill (Optional)</label>
-              <select
-                value={formData.bill}
-                onChange={(e) => setFormData({ ...formData, bill: e.target.value })}
-                className="w-full px-4 py-3.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-medium text-sm focus:ring-2 focus:ring-amber-400 focus:outline-none transition-all"
+              <a
+                href="https://wa.me/919828104233?text=Hello%20Jai%20Industries%2C%20I%20would%20like%20to%20enquire%20about%20your%20solar%20services%20or%20rechargeable%20torches."
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-start gap-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 hover:border-emerald-300 transition-colors"
               >
-                <option value="Below ₹2,500">Below ₹2,500 / month</option>
-                <option value="₹2,500 - ₹5,000">₹2,500 - ₹5,000 / month</option>
-                <option value="₹5,000 - ₹10,000">₹5,000 - ₹10,000 / month</option>
-                <option value="Above ₹10,000">Above ₹10,000 / month</option>
-                <option value="Bulk Torch Inquiry">N/A (Bulk Torch Inquiry)</option>
-              </select>
-            </div>
+                <div className="w-10 h-10 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                  <MessageCircle className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-xs font-semibold text-emerald-800 uppercase tracking-wide">
+                    WhatsApp Support
+                  </div>
+                  <div className="mt-1 text-sm font-bold text-[#0A2540]">
+                    Chat directly with our team
+                  </div>
+                </div>
+              </a>
 
-            {/* Error Banner */}
-            {errorMsg && (
-              <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center gap-3 text-red-400 text-xs font-semibold">
-                <AlertCircle className="w-5 h-5 flex-shrink-0" />
-                <span>{errorMsg}</span>
+              <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <div className="w-10 h-10 rounded-lg bg-[#0B4EA2]/10 text-[#0B4EA2] flex items-center justify-center shrink-0">
+                  <Mail className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+                    Email
+                  </div>
+                  <a
+                    href="mailto:info@jaiindustries.com"
+                    className="mt-1 block text-sm font-bold text-[#0A2540] hover:text-[#0B4EA2]"
+                  >
+                    info@jaiindustries.com
+                  </a>
+                </div>
               </div>
-            )}
 
-            {/* Submit Button */}
-            <button
-              type="submit"
-              disabled={submitting}
-              className="w-full py-4 rounded-xl font-extrabold text-slate-950 bg-amber-400 hover:bg-amber-300 disabled:opacity-50 text-base shadow-xl shadow-amber-500/20 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3"
-            >
-              {submitting ? (
-                <>
-                  <Loader2 className="w-5 h-5 animate-spin" />
-                  <span>Saving Inquiry to PostgreSQL...</span>
-                </>
-              ) : (
-                <>
-                  <Send className="w-5 h-5" /> <span>Submit Inquiry & Save Data</span>
-                </>
-              )}
-            </button>
+              <div className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <div className="w-10 h-10 rounded-lg bg-[#0B4EA2]/10 text-[#0B4EA2] flex items-center justify-center shrink-0">
+                  <MapPin className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+                    Address
+                  </div>
+                  <p className="mt-1 text-sm font-medium text-[#0A2540] leading-relaxed">
+                    Jai Industries, New Bus Stand Bali, Bali, Dist. Pali, Rajasthan, India
+                  </p>
+                </div>
+              </div>
 
-            {/* Trust Badges Bar */}
-            <div className="flex flex-wrap justify-center items-center gap-6 pt-6 border-t border-slate-800 text-xs text-slate-400">
-              <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-amber-400" /> 25-Year Linear Power Warranty</span>
-              <span className="flex items-center gap-1.5"><Factory className="w-4 h-4 text-amber-400" /> Direct Factory Rates</span>
-              <span className="flex items-center gap-1.5"><Award className="w-4 h-4 text-emerald-400" /> Govt Empanelled Vendor</span>
+              <div className="flex items-center gap-2 text-xs text-slate-500 pt-1">
+                <Clock className="w-4 h-4 text-slate-400" />
+                <span>Business hours to be confirmed with JAI INDUSTRIES team.</span>
+              </div>
             </div>
-          </form>
+          </div>
+
+          {/* Right Enquiry Form Card */}
+          <div className="lg:col-span-7">
+            <div className="bg-slate-50 rounded-2xl border border-slate-200 p-6 sm:p-9 shadow-sm">
+              <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#0A2540]">
+                Send an Enquiry
+              </h3>
+              <p className="mt-1.5 text-sm text-slate-600 mb-7">
+                Fill in the details below and our team will get back to you.
+              </p>
+
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label
+                      htmlFor="inquiry-name"
+                      className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-2"
+                    >
+                      Full Name *
+                    </label>
+                    <div className="relative">
+                      <User className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <input
+                        id="inquiry-name"
+                        type="text"
+                        required
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        placeholder="Enter your full name"
+                        className="w-full pl-10 pr-4 py-3 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm focus:ring-2 focus:ring-[#0B4EA2]/30 focus:border-[#0B4EA2] focus:outline-none transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="inquiry-phone"
+                      className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-2"
+                    >
+                      Phone / WhatsApp *
+                    </label>
+                    <div className="relative">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs font-bold">
+                        +91
+                      </span>
+                      <input
+                        id="inquiry-phone"
+                        type="tel"
+                        required
+                        pattern="[0-9]{10}"
+                        title="Please enter a 10-digit mobile number"
+                        value={formData.phone}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            phone: e.target.value.replace(/\D/g, '').slice(0, 10),
+                          })
+                        }
+                        placeholder="10-digit mobile number"
+                        className="w-full pl-12 pr-4 py-3 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm focus:ring-2 focus:ring-[#0B4EA2]/30 focus:border-[#0B4EA2] focus:outline-none transition-colors"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label
+                      htmlFor="inquiry-location"
+                      className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-2"
+                    >
+                      City / Village &amp; Pincode *
+                    </label>
+                    <div className="relative">
+                      <MapPin className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <input
+                        id="inquiry-location"
+                        type="text"
+                        required
+                        value={formData.location}
+                        onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                        placeholder="e.g. Bali, Pali, 306701"
+                        className="w-full pl-10 pr-4 py-3 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm focus:ring-2 focus:ring-[#0B4EA2]/30 focus:border-[#0B4EA2] focus:outline-none transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="inquiry-type"
+                      className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-2"
+                    >
+                      Service / Product *
+                    </label>
+                    <select
+                      id="inquiry-type"
+                      value={formData.type}
+                      onChange={(e) => {
+                        const nextType = e.target.value;
+                        setFormData({
+                          ...formData,
+                          type: nextType,
+                          bill:
+                            nextType === 'Rechargeable Torches Bulk Purchase'
+                              ? 'Bulk Torch Inquiry'
+                              : formData.bill === 'Bulk Torch Inquiry'
+                                ? '₹2,500 - ₹5,000'
+                                : formData.bill,
+                        });
+                      }}
+                      className="w-full px-3.5 py-3 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm focus:ring-2 focus:ring-[#0B4EA2]/30 focus:border-[#0B4EA2] focus:outline-none transition-colors"
+                    >
+                      {INQUIRY_OPTIONS.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                {!isTorchInquiry && (
+                  <div>
+                    <label
+                      htmlFor="inquiry-bill"
+                      className="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-2"
+                    >
+                      Average Monthly Electricity Bill (Optional)
+                    </label>
+                    <select
+                      id="inquiry-bill"
+                      value={formData.bill}
+                      onChange={(e) => setFormData({ ...formData, bill: e.target.value })}
+                      className="w-full px-3.5 py-3 rounded-lg bg-white border border-slate-300 text-slate-900 text-sm focus:ring-2 focus:ring-[#0B4EA2]/30 focus:border-[#0B4EA2] focus:outline-none transition-colors"
+                    >
+                      <option value="Below ₹2,500">Below ₹2,500 / month</option>
+                      <option value="₹2,500 - ₹5,000">₹2,500 - ₹5,000 / month</option>
+                      <option value="₹5,000 - ₹10,000">₹5,000 - ₹10,000 / month</option>
+                      <option value="Above ₹10,000">Above ₹10,000 / month</option>
+                    </select>
+                  </div>
+                )}
+
+                {errorMsg && (
+                  <div
+                    role="alert"
+                    className="p-3.5 rounded-lg bg-red-50 border border-red-200 flex items-start gap-2.5 text-red-700 text-xs font-medium"
+                  >
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>{errorMsg}</span>
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full py-3.5 rounded-lg font-bold text-white bg-[#0B4EA2] hover:bg-[#083B7A] disabled:opacity-60 text-sm sm:text-base shadow-sm transition-colors flex items-center justify-center gap-2.5"
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Submitting your enquiry...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" />
+                      <span>Submit Enquiry</span>
+                    </>
+                  )}
+                </button>
+              </form>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Success Modal */}
+      {/* Confirmation Modal */}
       {submitted && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
-          <div className="glass-panel p-8 rounded-3xl max-w-md w-full border border-amber-500/40 text-center shadow-2xl">
-            <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-4">
-              <CheckCircle2 className="w-10 h-10" />
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="enquiry-success-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4"
+        >
+          <div className="bg-white rounded-2xl max-w-md w-full p-8 text-center shadow-2xl border border-slate-200">
+            <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-4">
+              <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h3 className="text-2xl font-black text-white font-heading mb-2">Inquiry Submitted!</h3>
-            <p className="text-xs text-slate-300 mb-6 leading-relaxed">
-              Thank you {formData.name}! Our engineer will call +91 {formData.phone} shortly to schedule your free site assessment for "{formData.type}".
+            <h3
+              id="enquiry-success-title"
+              className="font-heading text-2xl font-bold text-[#0A2540]"
+            >
+              Enquiry Received
+            </h3>
+            <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+              Thank you, <span className="font-semibold text-[#0A2540]">{formData.name}</span>. We
+              have recorded your enquiry for{' '}
+              <span className="font-semibold text-[#0A2540]">{formData.type}</span> and will reach
+              out on <span className="font-semibold text-[#0A2540]">+91 {formData.phone}</span>.
             </p>
             <button
-              onClick={() => setSubmitted(false)}
-              className="w-full py-3 rounded-xl font-bold bg-amber-500 text-slate-950 text-sm"
+              type="button"
+              onClick={resetForm}
+              className="mt-6 w-full py-3 rounded-lg bg-[#0B4EA2] hover:bg-[#083B7A] text-white text-sm font-semibold transition-colors"
             >
-              Close Window
+              Done
             </button>
           </div>
         </div>

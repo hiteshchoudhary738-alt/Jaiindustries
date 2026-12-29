@@ -1,103 +1,114 @@
 import React from 'react';
-import { useTheme } from '../context/ThemeContext';
-import { Calculator, Cpu, ShoppingCart, PackageCheck } from 'lucide-react';
+import { ArrowRight, Sun, Building2, Sprout, Flashlight } from 'lucide-react';
 
-export default function Hero() {
-  const { theme } = useTheme();
+const PILLARS = [
+  {
+    icon: Sun,
+    title: 'PM Surya Ghar Solar',
+    desc: 'Residential rooftop guidance & subsidy assistance',
+    href: '#pm-solar',
+    accent: 'text-amber-600 bg-amber-50',
+  },
+  {
+    icon: Building2,
+    title: 'Non-PM Solar',
+    desc: 'Residential, commercial & industrial installations',
+    href: '#non-pm-solar',
+    accent: 'text-[#0B4EA2] bg-blue-50',
+  },
+  {
+    icon: Sprout,
+    title: 'Agricultural Solar',
+    desc: 'Solar water pumps & farm energy solutions',
+    href: '#agricultural-solar',
+    accent: 'text-emerald-700 bg-emerald-50',
+  },
+  {
+    icon: Flashlight,
+    title: 'Rechargeable Torches',
+    desc: 'Household, farm & emergency portable lighting',
+    href: '#products',
+    accent: 'text-slate-700 bg-slate-100',
+  },
+];
 
+export default function Hero({ onSelectInquiry }) {
   return (
-    <section className="relative min-h-[88vh] flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
-      {/* Background Media Container */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
+    <section id="home" className="relative bg-[#0A2540]">
+      {/* Background Image with balanced corporate scrim */}
+      <div className="relative overflow-hidden">
         <img
-          src={theme === 'torch' ? '/assets/torch_hero_bg.jpg' : '/assets/solar_hero_bg.jpg'}
-          alt="Jai Industries Hero Ambient Background"
-          className="w-full h-full object-cover scale-105 transition-all duration-700"
+          src="/assets/solar_hero_bg.jpg"
+          alt="Solar panel installation overlooking green farmland"
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
-        <div className={`absolute inset-0 ${theme === 'torch' ? 'bg-gradient-to-tr from-slate-950 via-slate-950/90 to-sky-900/40' : 'bg-gradient-to-tr from-slate-950/85 via-slate-900/70 to-amber-600/35'}`}></div>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#0A2540]/92 via-[#0A2540]/80 to-[#0A2540]/45"
+        />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-28 sm:pt-28 sm:pb-36">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-xs font-semibold text-amber-300 mb-6">
+              <span className="w-2 h-2 rounded-full bg-amber-400" />
+              <span>Rajasthan&apos;s Trusted Solar &amp; Lighting Partner</span>
+            </div>
+
+            <h1 className="font-heading text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-white leading-[1.12] tracking-tight">
+              Reliable Solar Energy &amp; Portable Lighting for{' '}
+              <span className="text-amber-400">Homes, Businesses &amp; Farms</span>
+            </h1>
+
+            <p className="mt-6 text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl">
+              From PM Surya Ghar rooftop solar guidance and commercial installations to agricultural
+              solar water pumps and dependable rechargeable torches — JAI INDUSTRIES delivers practical
+              energy solutions backed by local support.
+            </p>
+
+            <div className="mt-9 flex flex-col sm:flex-row gap-3.5">
+              <a
+                href="#pm-solar"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-[#0A2540] text-sm sm:text-base font-bold shadow-lg transition-colors"
+              >
+                <span>Explore Solar Schemes</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+              <a
+                href="#contact"
+                onClick={() => onSelectInquiry('Solar Rooftop (PM Surya Ghar Subsidy)')}
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/30 text-sm sm:text-base font-semibold backdrop-blur-sm transition-colors"
+              >
+                <span>Request Free Consultation</span>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div className="relative z-10 max-w-5xl mx-auto text-center">
-        {/* Status Pill */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel text-xs sm:text-sm font-semibold mb-6 border border-amber-400/40 text-white">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-          <span>
-            {theme === 'torch'
-              ? '🔦 Heavy-Duty 1200+ Lumens Flashlight Manufacturing'
-              : '🏛️ PM Surya Ghar Govt Direct Subsidy Up to ₹78,000'}
-          </span>
+      {/* 4-Pillar Business Strip Overlapping Hero Base */}
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-14 sm:-mt-16 pb-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {PILLARS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <a
+                key={item.title}
+                href={item.href}
+                className="corp-card group bg-white rounded-xl p-5 border border-slate-200 shadow-md flex items-start gap-4"
+              >
+                <div className={`w-11 h-11 rounded-lg flex items-center justify-center shrink-0 ${item.accent}`}>
+                  <Icon className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <h2 className="font-heading text-sm font-bold text-[#0A2540] group-hover:text-[#0B4EA2] transition-colors">
+                    {item.title}
+                  </h2>
+                  <p className="mt-1 text-xs text-slate-600 leading-snug">{item.desc}</p>
+                </div>
+              </a>
+            );
+          })}
         </div>
-
-        {/* Headlines */}
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight mb-6 font-heading drop-shadow-lg">
-          {theme === 'torch' ? (
-            <>Unbreakable Rechargeable Torches Built for <span className="text-sky-400">Farm Night Watch</span> & Field Work</>
-          ) : (
-            <>Power Your Home & Farm with <span className="text-amber-400">Zero Electricity Bills</span> – Claim Up to ₹78,000</>
-          )}
-        </h1>
-
-        <p className="text-base sm:text-xl text-slate-200 max-w-3xl mx-auto mb-10 leading-relaxed drop-shadow">
-          {theme === 'torch'
-            ? 'High-lumens, 18-hour continuous battery backup, dual solar/AC charging, and drop-proof ABS body engineered for agricultural night irrigation & emergency responders.'
-            : 'Jai Industries engineers MNRE-approved DCR Solar Modules & Heavy-Duty Rechargeable Agricultural Torches. Built in India for total reliability day & night.'}
-        </p>
-
-        {/* CTAs */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-          {theme === 'torch' ? (
-            <>
-              <a
-                href="#product-showcase"
-                className="w-full sm:w-auto px-8 py-4 rounded-xl font-extrabold text-slate-950 bg-sky-400 hover:bg-sky-300 text-base shadow-xl shadow-sky-500/30 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3"
-              >
-                <ShoppingCart className="w-5 h-5" /> <span>Order Bulk Torches</span>
-              </a>
-              <a
-                href="#contact-section"
-                className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-white glass-panel hover:bg-white/20 text-base transition-all flex items-center justify-center gap-3"
-              >
-                <PackageCheck className="w-5 h-5" /> <span>Request Factory Dealer Quote</span>
-              </a>
-            </>
-          ) : (
-            <>
-              <a
-                href="#subsidy-section"
-                className="w-full sm:w-auto px-8 py-4 rounded-xl font-extrabold text-slate-950 bg-amber-400 hover:bg-amber-300 text-base shadow-xl shadow-amber-500/30 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3"
-              >
-                <Calculator className="w-5 h-5" /> <span>Calculate Solar Subsidy</span>
-              </a>
-              <a
-                href="#panel-explorer"
-                className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-white glass-panel hover:bg-white/20 text-base transition-all flex items-center justify-center gap-3"
-              >
-                <Cpu className="w-5 h-5" /> <span>Explore Panel Layers</span>
-              </a>
-            </>
-          )}
-        </div>
-
-        {/* Key Metrics Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-          <div className="glass-panel p-4 rounded-2xl text-center">
-            <div className="text-2xl sm:text-3xl font-black text-amber-400 font-heading">15,000+</div>
-            <div className="text-xs text-slate-300 font-medium mt-1">Solar Installs Done</div>
-          </div>
-          <div className="glass-panel p-4 rounded-2xl text-center">
-            <div className="text-2xl sm:text-3xl font-black text-emerald-400 font-heading">₹78,000</div>
-            <div className="text-xs text-slate-300 font-medium mt-1">Max Central Subsidy</div>
-          </div>
-          <div className="glass-panel p-4 rounded-2xl text-center">
-            <div className="text-2xl sm:text-3xl font-black text-sky-400 font-heading">1200+</div>
-            <div className="text-xs text-slate-300 font-medium mt-1">Torch Lumen Output</div>
-          </div>
-          <div className="glass-panel p-4 rounded-2xl text-center">
-            <div className="text-2xl sm:text-3xl font-black text-amber-400 font-heading">25 Years</div>
-            <div className="text-xs text-slate-300 font-medium mt-1">Linear Power Output</div>
-          </div>
-        </div>
-
       </div>
     </section>
   );

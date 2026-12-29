@@ -1,88 +1,163 @@
-import React from 'react';
-import { useTheme } from '../context/ThemeContext';
-import { Sun, Flashlight, Phone, Award, Building2, ArrowRight } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Phone, MapPin, Menu, X, ArrowRight, MessageCircle } from 'lucide-react';
 
-export default function Navbar() {
-  const { theme, toggleTheme } = useTheme();
-  const isNight = theme === 'torch';
+const NAV_LINKS = [
+  { label: 'PM Solar', href: '#pm-solar' },
+  { label: 'Non-PM Solar', href: '#non-pm-solar' },
+  { label: 'Agricultural', href: '#agricultural-solar' },
+  { label: 'Torches', href: '#products' },
+  { label: 'About', href: '#about' },
+  { label: 'Contact', href: '#contact' },
+];
+
+export default function Navbar({ onRequestQuote }) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const handleQuoteClick = () => {
+    setMobileOpen(false);
+    if (onRequestQuote) {
+      onRequestQuote('Solar Rooftop (PM Surya Ghar Subsidy)');
+    }
+  };
 
   return (
-    <>
-      {/* Top Helpline Bar */}
-      <div className="bg-slate-950 text-slate-200 text-xs sm:text-sm py-2 px-4 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5"><Building2 className="w-4 h-4 text-amber-400" /> Govt Empanelled PM Surya Ghar Vendor</span>
-            <span className="hidden md:flex items-center gap-1.5"><Award className="w-4 h-4 text-amber-400" /> ISO 9001:2015 Certified Manufacturing</span>
+    <div className="sticky top-0 z-50">
+      {/* Compact Top Utility Bar */}
+      <div className="bg-[#0A2540] text-slate-200 text-xs">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-slate-300">
+            <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+            <span className="truncate">New Bus Stand Bali, Dist. Pali, Rajasthan</span>
           </div>
-          <div className="flex items-center gap-4 font-medium">
-            <a href="tel:+919828104233" className="hover:text-amber-400 transition-colors flex items-center gap-1">
-              <Phone className="w-3.5 h-3.5 text-amber-400" /> Sales: +91 9828104233 / +91 9783588201
+          <div className="flex items-center gap-4 sm:gap-5 font-medium">
+            <a
+              href="tel:+919828104233"
+              className="hover:text-amber-400 transition-colors flex items-center gap-1.5"
+            >
+              <Phone className="w-3.5 h-3.5 text-amber-400" />
+              <span>+91 9828104233</span>
             </a>
-            <a href="https://wa.me/919828104233" target="_blank" rel="noreferrer" className="hover:text-emerald-400 transition-colors">
-              WhatsApp Support
+            <a
+              href="tel:+919783588201"
+              className="hidden sm:inline-flex hover:text-amber-400 transition-colors"
+            >
+              +91 9783588201
+            </a>
+            <a
+              href="https://wa.me/919828104233?text=Hello%20Jai%20Industries%2C%20I%20would%20like%20to%20enquire%20about%20your%20solar%20solutions%20or%20rechargeable%20torches."
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors"
+            >
+              <MessageCircle className="w-3.5 h-3.5" />
+              <span>WhatsApp</span>
             </a>
           </div>
         </div>
       </div>
 
-      {/* Main Navigation Bar */}
-      <header className="sticky top-0 z-50 glass-panel border-b border-slate-700/40 shadow-xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-          
-          {/* Official Company Logo - ALWAYS "JAI INDUSTRIES" */}
-          <a href="#" className="flex items-center gap-3 group">
-            <div className="h-12 w-auto bg-white p-1 rounded-xl shadow-md border border-slate-200 flex items-center justify-center overflow-hidden transition-all group-hover:scale-105">
-              <img src="/assets/company_logo.png" alt="Jai Industries Official Logo" className="h-full w-auto object-contain" />
-            </div>
-            <div>
-              <span className="text-xl sm:text-2xl font-black tracking-tight block leading-none font-heading text-white">
-                JAI <span className={isNight ? 'text-sky-400' : 'text-amber-400'}>INDUSTRIES</span>
+      {/* Main Navigation Header */}
+      <header
+        className={`bg-white/95 backdrop-blur-md border-b transition-shadow duration-200 ${
+          scrolled ? 'border-slate-200 shadow-sm' : 'border-slate-100'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between gap-4">
+          {/* Official Brand Logo */}
+          <a href="#home" className="flex items-center gap-3 shrink-0 group">
+            <img
+              src="/assets/company_logo.png"
+              alt="JAI INDUSTRIES logo"
+              className="h-11 sm:h-12 w-auto object-contain"
+            />
+            <div className="leading-tight">
+              <span className="block font-heading text-lg sm:text-xl font-extrabold tracking-tight text-[#0A2540]">
+                JAI <span className="text-[#0B4EA2]">INDUSTRIES</span>
               </span>
-              <span className="text-[10px] font-semibold tracking-wider uppercase block mt-0.5 text-slate-300">
-                Solar Modules & Torch Manufacturing
+              <span className="block text-[10px] sm:text-[11px] font-medium text-slate-500 tracking-wide uppercase">
+                Solar &amp; Lighting Solutions
               </span>
             </div>
           </a>
 
-          {/* Nav Links - High Contrast Text */}
-          <nav className="hidden md:flex items-center gap-8 font-semibold text-sm text-slate-200">
-            <a href="#panel-explorer" className="hover:text-amber-400 transition-colors">Panel Tech</a>
-            <a href="#subsidy-section" className="hover:text-amber-400 transition-colors">PM Surya Ghar Subsidy</a>
-            <a href="#product-showcase" className="hover:text-amber-400 transition-colors">Products</a>
-            <a href="#contact-section" className="hover:text-amber-400 transition-colors">Factory Lead Portal</a>
+          {/* Desktop Navigation */}
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-6 xl:gap-7">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-sm font-medium text-slate-700 hover:text-[#0B4EA2] transition-colors whitespace-nowrap"
+              >
+                {link.label}
+              </a>
+            ))}
           </nav>
 
-          {/* Day vs Night Switcher */}
+          {/* Primary CTA + Mobile Trigger */}
           <div className="flex items-center gap-3">
-            <div className="toggle-switch-container flex items-center p-1 rounded-full border border-slate-700/60">
-              <button
-                onClick={() => toggleTheme('solar')}
-                className={`toggle-btn flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${!isNight ? 'active text-slate-950' : 'text-slate-300'}`}
-              >
-                <Sun className="w-3.5 h-3.5 text-amber-400" />
-                <span className="hidden sm:inline"> Solar (Day)</span>
-              </button>
-              <button
-                onClick={() => toggleTheme('torch')}
-                className={`toggle-btn flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${isNight ? 'active text-slate-950' : 'text-slate-300'}`}
-              >
-                <Flashlight className="w-3.5 h-3.5 text-sky-400" />
-                <span className="hidden sm:inline"> Torch (Night)</span>
-              </button>
-            </div>
-
             <a
-              href="#contact-section"
-              className={`hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-slate-950 shadow-md transition-all transform hover:-translate-y-0.5 ${isNight ? 'bg-sky-400 hover:bg-sky-300' : 'bg-amber-400 hover:bg-amber-300'}`}
+              href="#contact"
+              onClick={handleQuoteClick}
+              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0B4EA2] hover:bg-[#083B7A] text-white text-sm font-semibold shadow-sm transition-colors whitespace-nowrap"
             >
-              <span>Get Quote</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <span>Request Quote</span>
+              <ArrowRight className="w-4 h-4" />
             </a>
-          </div>
 
+            <button
+              type="button"
+              onClick={() => setMobileOpen((open) => !open)}
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileOpen}
+              className="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 transition-colors"
+            >
+              {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
+
+        {/* Mobile Drawer */}
+        {mobileOpen && (
+          <div className="lg:hidden bg-white border-t border-slate-200 shadow-lg">
+            <nav aria-label="Mobile navigation" className="px-4 py-4 space-y-1">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-50 hover:text-[#0B4EA2] transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+              <div className="pt-3 mt-2 border-t border-slate-100 flex flex-col gap-2">
+                <a
+                  href="#contact"
+                  onClick={handleQuoteClick}
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#0B4EA2] text-white text-sm font-semibold"
+                >
+                  <span>Request Free Consultation</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <a
+                  href="tel:+919828104233"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-slate-200 text-slate-700 text-sm font-medium"
+                >
+                  <Phone className="w-4 h-4 text-[#0B4EA2]" />
+                  <span>Call +91 9828104233</span>
+                </a>
+              </div>
+            </nav>
+          </div>
+        )}
       </header>
-    </>
+    </div>
   );
 }

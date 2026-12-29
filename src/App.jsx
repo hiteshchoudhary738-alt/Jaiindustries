@@ -1,27 +1,38 @@
-import React from 'react';
-import { ThemeProvider } from './context/ThemeContext';
+import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import AboutSection from './components/AboutSection';
+import PmSolarSection from './components/PmSolarSection';
+import NonPmSolarSection from './components/NonPmSolarSection';
+import AgriculturalSection from './components/AgriculturalSection';
+import TorchShowcase from './components/TorchShowcase';
 import TechExplorer from './components/TechExplorer';
-import SubsidyCalculator from './components/SubsidyCalculator';
-import ProductShowcase from './components/ProductShowcase';
 import LeadForm from './components/LeadForm';
 import Footer from './components/Footer';
 
 export default function App() {
+  const [selectedInquiryType, setSelectedInquiryType] = useState(
+    'Solar Rooftop (PM Surya Ghar Subsidy)'
+  );
+
+  const handleSelectInquiry = (type) => {
+    setSelectedInquiryType(type);
+  };
+
   return (
-    <ThemeProvider>
-      <div className="min-h-screen flex flex-col transition-colors duration-500">
-        <Navbar />
-        <main className="flex-grow">
-          <Hero />
-          <TechExplorer />
-          <SubsidyCalculator />
-          <ProductShowcase />
-          <LeadForm />
-        </main>
-        <Footer />
-      </div>
-    </ThemeProvider>
+    <div className="min-h-screen flex flex-col bg-white text-slate-900">
+      <Navbar onRequestQuote={handleSelectInquiry} />
+      <main className="flex-grow">
+        <Hero onSelectInquiry={handleSelectInquiry} />
+        <AboutSection />
+        <PmSolarSection onSelectInquiry={handleSelectInquiry} />
+        <NonPmSolarSection onSelectInquiry={handleSelectInquiry} />
+        <AgriculturalSection onSelectInquiry={handleSelectInquiry} />
+        <TorchShowcase onSelectInquiry={handleSelectInquiry} />
+        <TechExplorer />
+        <LeadForm selectedType={selectedInquiryType} />
+      </main>
+      <Footer />
+    </div>
   );
 }
