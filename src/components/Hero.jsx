@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, Sun, Building2, Sprout, Flashlight } from 'lucide-react';
+import BrandName from './BrandName';
 
 const PILLARS = [
   {
@@ -61,7 +62,7 @@ export default function Hero({ onSelectInquiry }) {
 
             <p className="mt-6 text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl">
               From PM Surya Ghar rooftop solar guidance and commercial installations to agricultural
-              solar water pumps and dependable rechargeable torches — JAI INDUSTRIES delivers practical
+              solar water pumps and dependable rechargeable torches — <BrandName /> delivers practical
               energy solutions backed by local support.
             </p>
 

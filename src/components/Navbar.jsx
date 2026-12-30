@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Phone, MapPin, Menu, X, ArrowRight, MessageCircle } from 'lucide-react';
+import BrandName from './BrandName';
 
 const NAV_LINKS = [
   { label: 'PM Solar', href: '#pm-solar' },
@@ -30,33 +31,33 @@ export default function Navbar({ onRequestQuote }) {
   return (
     <div className="sticky top-0 z-50">
       {/* Compact Top Utility Bar */}
-      <div className="bg-[#0A2540] text-slate-200 text-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-slate-300">
+      <div className="bg-[#0A2540] text-slate-200 text-[11px] sm:text-xs">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row sm:flex-wrap items-center justify-between gap-y-1.5 gap-x-4">
+          <div className="flex items-center gap-1.5 text-slate-300 max-w-full">
             <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
             <span className="truncate">New Bus Stand Bali, Dist. Pali, Rajasthan</span>
           </div>
-          <div className="flex items-center gap-4 sm:gap-5 font-medium">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1 sm:gap-x-5 font-medium">
             <a
               href="tel:+919828104233"
-              className="hover:text-amber-400 transition-colors flex items-center gap-1.5"
+              className="hover:text-amber-400 transition-colors inline-flex items-center gap-1 whitespace-nowrap"
             >
-              <Phone className="w-3.5 h-3.5 text-amber-400" />
+              <Phone className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400 shrink-0" />
               <span>+91 9828104233</span>
             </a>
             <a
               href="tel:+919783588201"
-              className="hidden sm:inline-flex hover:text-amber-400 transition-colors"
+              className="hover:text-amber-400 transition-colors inline-flex items-center whitespace-nowrap"
             >
-              +91 9783588201
+              <span>+91 9783588201</span>
             </a>
             <a
               href="https://wa.me/919828104233?text=Hello%20Jai%20Industries%2C%20I%20would%20like%20to%20enquire%20about%20your%20solar%20solutions%20or%20rechargeable%20torches."
               target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors whitespace-nowrap"
             >
-              <MessageCircle className="w-3.5 h-3.5" />
+              <MessageCircle className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
               <span>WhatsApp</span>
             </a>
           </div>
@@ -79,7 +80,7 @@ export default function Navbar({ onRequestQuote }) {
             />
             <div className="leading-tight">
               <span className="block font-heading text-lg sm:text-xl font-extrabold tracking-tight text-[#0A2540]">
-                JAI <span className="text-[#0B4EA2]">INDUSTRIES</span>
+                <BrandName split accentClass="text-[#0B4EA2]" />
               </span>
               <span className="block text-[10px] sm:text-[11px] font-medium text-slate-500 tracking-wide uppercase">
                 Solar &amp; Lighting Solutions

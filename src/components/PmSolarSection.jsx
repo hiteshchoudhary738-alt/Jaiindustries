@@ -149,7 +149,7 @@ export default function PmSolarSection({ onSelectInquiry }) {
             <a
               href="https://pmsuryaghar.gov.in"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="font-semibold text-[#0B4EA2] hover:underline inline-flex items-center gap-1"
             >
               pmsuryaghar.gov.in

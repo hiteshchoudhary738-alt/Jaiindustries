@@ -1,5 +1,6 @@
 import React from 'react';
 import { ShieldCheck, Compass, Wrench, HeadphonesIcon } from 'lucide-react';
+import BrandName from './BrandName';
 
 const REASONS = [
   {
@@ -32,13 +33,13 @@ export default function AboutSection() {
           {/* Left Narrative */}
           <div className="lg:col-span-5">
             <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#0B4EA2] mb-3">
-              About JAI INDUSTRIES
+              About <BrandName />
             </span>
             <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0A2540] leading-tight tracking-tight">
               Practical Energy Solutions Built for Everyday Needs
             </h2>
             <p className="mt-5 text-base text-slate-600 leading-relaxed">
-              Based in Bali, District Pali, Rajasthan, JAI INDUSTRIES serves households,
+              Based in Bali, District Pali, Rajasthan, <BrandName /> serves households,
               commercial establishments, and farmers with dependable solar energy installations and
               portable rechargeable lighting products.
             </p>
@@ -56,7 +57,9 @@ export default function AboutSection() {
                 className="h-12 w-auto object-contain"
               />
               <div>
-                <div className="font-heading text-sm font-bold text-[#0A2540]">JAI INDUSTRIES</div>
+                <div className="font-heading text-sm font-bold text-[#0A2540]">
+                  <BrandName />
+                </div>
                 <div className="text-xs text-slate-500">
                   Solar Installation Solutions &amp; Rechargeable Lighting • Rajasthan, India
                 </div>

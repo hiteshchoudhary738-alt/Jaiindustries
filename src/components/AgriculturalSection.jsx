@@ -1,5 +1,6 @@
 import React from 'react';
 import { Sprout, Droplets, SunMedium, Zap, ArrowRight, Info } from 'lucide-react';
+import BrandName from './BrandName';
 
 const FARM_APPLICATIONS = [
   {
@@ -64,7 +65,7 @@ export default function AgriculturalSection({ onSelectInquiry }) {
             </h2>
 
             <p className="mt-4 text-base text-slate-600 leading-relaxed">
-              JAI INDUSTRIES supports farmers and agricultural landowners with solar water pump
+              <BrandName /> supports farmers and agricultural landowners with solar water pump
               solutions and dependable solar installations tailored to rural field conditions.
             </p>
 

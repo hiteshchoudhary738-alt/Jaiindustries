@@ -1,5 +1,6 @@
 import React from 'react';
 import { MapPin, Mail, Phone, MessageCircle } from 'lucide-react';
+import BrandName from './BrandName';
 
 export default function Footer() {
   return (
@@ -17,7 +18,7 @@ export default function Footer() {
             </div>
             <div>
               <span className="block font-heading text-lg font-extrabold text-white leading-tight">
-                JAI INDUSTRIES
+                <BrandName />
               </span>
               <span className="block text-[10px] uppercase tracking-wider text-slate-400">
                 Solar &amp; Lighting Solutions
@@ -82,13 +83,13 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <a href="#products" className="text-slate-300 hover:text-white transition-colors">
+              <a href="#products" translate="no" className="notranslate text-slate-300 hover:text-white transition-colors">
                 Jai Plus &amp; Jai Lite
               </a>
             </li>
             <li>
               <a href="#about" className="text-slate-300 hover:text-white transition-colors">
-                About JAI INDUSTRIES
+                About <BrandName />
               </a>
             </li>
             <li>
@@ -107,7 +108,9 @@ export default function Footer() {
           <ul className="space-y-3 text-sm text-slate-300">
             <li className="flex items-start gap-2.5">
               <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-1" />
-              <span>Jai Industries, New Bus Stand Bali, Bali, Dist. Pali, Rajasthan, India</span>
+              <span>
+                <BrandName />, New Bus Stand Bali, Bali, Dist. Pali, Rajasthan, India
+              </span>
             </li>
             <li className="flex items-center gap-2.5">
               <Phone className="w-4 h-4 text-amber-400 shrink-0" />
@@ -134,7 +137,7 @@ export default function Footer() {
               <a
                 href="https://wa.me/919828104233"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="text-emerald-300 hover:text-emerald-200 transition-colors"
               >
                 WhatsApp Support
@@ -146,7 +149,9 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-400">
-          <div>© {new Date().getFullYear()} JAI INDUSTRIES. All rights reserved.</div>
+          <div>
+            © {new Date().getFullYear()} <BrandName />. All rights reserved.
+          </div>
           <div>Bali, Dist. Pali, Rajasthan, India</div>
         </div>
       </div>

@@ -79,7 +79,7 @@ export default function SearchableSelect({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className={`w-full px-3.5 py-3 rounded-lg bg-white border text-left text-sm flex items-center justify-between gap-2 transition-colors ${
+        className={`w-full h-[46px] px-3.5 rounded-lg bg-white border text-left text-sm flex items-center justify-between gap-2 transition-colors ${
           disabled
             ? 'border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed'
             : open

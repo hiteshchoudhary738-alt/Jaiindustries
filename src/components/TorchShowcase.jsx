@@ -10,6 +10,7 @@ import {
   MessageCircle,
   Clock,
 } from 'lucide-react';
+import BrandName from './BrandName';
 
 const MODELS = [
   {
@@ -76,7 +77,7 @@ export default function TorchShowcase({ onSelectInquiry }) {
               Rechargeable Torches &amp; Emergency Lighting
             </h2>
             <p className="mt-4 text-base text-slate-300 leading-relaxed">
-              Built for everyday dependability — JAI INDUSTRIES offers rechargeable torches suited
+              Built for everyday dependability — <BrandName /> offers rechargeable torches suited
               for homes, farms, shops, and emergency lighting needs.
             </p>
           </div>
@@ -115,7 +116,9 @@ export default function TorchShowcase({ onSelectInquiry }) {
                 </div>
 
                 <div className="p-6 sm:p-7">
-                  <h3 className="font-heading text-2xl font-bold text-white">{model.name}</h3>
+                  <h3 translate="no" className="notranslate font-heading text-2xl font-bold text-white">
+                    {model.name}
+                  </h3>
                   <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
                     {model.description}
                   </p>
@@ -137,7 +140,9 @@ export default function TorchShowcase({ onSelectInquiry }) {
                   onClick={() => onSelectInquiry('Rechargeable Torches Bulk Purchase')}
                   className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-[#0A2540] text-sm font-bold transition-colors"
                 >
-                  <span>Enquire About {model.name}</span>
+                  <span>
+                    Enquire About <span translate="no" className="notranslate">{model.name}</span>
+                  </span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
@@ -145,7 +150,7 @@ export default function TorchShowcase({ onSelectInquiry }) {
                     `Hello Jai Industries, I would like details and pricing for the ${model.name} rechargeable torch.`
                   )}`}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-emerald-400/50 text-emerald-300 hover:bg-emerald-500/10 text-sm font-semibold transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
