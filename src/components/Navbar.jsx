@@ -108,7 +108,7 @@ export default function Navbar({ onRequestQuote }) {
               onClick={handleQuoteClick}
               className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0B4EA2] hover:bg-[#083B7A] text-white text-sm font-semibold shadow-sm transition-colors whitespace-nowrap"
             >
-              <span>Request Quote</span>
+              <span>Request Enquiry</span>
               <ArrowRight className="w-4 h-4" />
             </a>
 

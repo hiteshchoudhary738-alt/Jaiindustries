@@ -186,7 +186,7 @@ export default function LeadForm({ selectedType }) {
               Contact &amp; Enquiry
             </span>
             <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0A2540] leading-tight tracking-tight">
-              Speak With Our Team for a Quote or Consultation
+              Speak With Our Team for a Enquiry or Consultation
             </h2>
             <p className="mt-4 text-base text-slate-600 leading-relaxed">
               Reach out for PM Surya Ghar solar, non-PM residential or commercial installations,
@@ -200,7 +200,7 @@ export default function LeadForm({ selectedType }) {
                 </div>
                 <div>
                   <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
-                    Phone / Sales Helpline
+                    Helpline Number
                   </div>
                   <div className="mt-1 flex flex-col sm:flex-row sm:gap-3 text-sm font-bold text-[#0A2540]">
                     <a href="tel:+919828104233" className="hover:text-[#0B4EA2]">
@@ -267,7 +267,7 @@ export default function LeadForm({ selectedType }) {
               <div className="flex items-center gap-2 text-xs text-slate-500 pt-1">
                 <Clock className="w-4 h-4 text-slate-400" />
                 <span>
-                  Business hours to be confirmed with <BrandName /> team.
+                  Business hours 10:00A.M - 7:00P.M
                 </span>
               </div>
             </div>
