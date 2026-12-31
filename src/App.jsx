@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import SchemeAnnouncement from './components/SchemeAnnouncement';
 import AboutSection from './components/AboutSection';
 import PmSolarSection from './components/PmSolarSection';
 import NonPmSolarSection from './components/NonPmSolarSection';
@@ -24,6 +25,7 @@ export default function App() {
       <Navbar onRequestQuote={handleSelectInquiry} />
       <main className="flex-grow">
         <Hero onSelectInquiry={handleSelectInquiry} />
+        <SchemeAnnouncement onSelectInquiry={handleSelectInquiry} />
         <AboutSection />
         <PmSolarSection onSelectInquiry={handleSelectInquiry} />
         <NonPmSolarSection onSelectInquiry={handleSelectInquiry} />
