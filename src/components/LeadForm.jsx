@@ -186,7 +186,7 @@ export default function LeadForm({ selectedType }) {
               Contact &amp; Enquiry
             </span>
             <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0A2540] leading-tight tracking-tight">
-              Speak With Our Team for a Enquiry or Consultation
+              Speak With Our Team for an Enquiry or Consultation
             </h2>
             <p className="mt-4 text-base text-slate-600 leading-relaxed">
               Reach out for PM Surya Ghar solar, non-PM residential or commercial installations,
